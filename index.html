@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Nazar | Project Officer Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0b0f;
+      --bg2: #111318;
+      --bg3: #181b23;
+      --card: #1a1d27;
+      --border: rgba(255,255,255,0.07);
+      --accent: #c9a84c;
+      --accent2: #1e4d6b;
+      --accent-glow: rgba(201,168,76,0.15);
+      --teal: #2dd4bf;
+      --teal-dim: rgba(45,212,191,0.12);
+      --text: #e8e9ed;
+      --text-muted: #7a7f94;
+      --text-dim: #4a4f65;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(10,11,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #0a0b0f !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      transition: opacity 0.2s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.85; color: #0a0b0f !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+      padding: 140px 60px 80px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      right: 0;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(30,77,107,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 6vw, 80px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      color: var(--text);
+      margin-bottom: 24px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #0a0b0f;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover {
+      background: #d4b05e;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      padding: 14px 28px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    /* ── HERO RIGHT (VISUAL) ── */
+    .hero-visual {
+      position: relative;
+      animation: fadeLeft 0.8s 0.2s ease both;
+    }
+
+    .hero-card-main {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-main::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 40px;
+      right: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .profile-ring {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--bg2), var(--bg3));
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      box-shadow: 0 0 30px rgba(201,168,76,0.2);
+    }
+
+    .hero-card-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hero-card-role {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 24px;
+    }
+
+    .hero-card-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .hero-stat {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .hero-stat-val {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .float-tag {
+      position: absolute;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .float-tag-1 { top: -20px; right: -20px; color: var(--teal); }
+    .float-tag-2 { bottom: -20px; left: -20px; color: var(--accent); animation-delay: -2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section { position: relative; z-index: 1; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── DASHBOARD / METRICS ── */
+    #metrics {
+      padding: 100px 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 60px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      padding: 40px 32px;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .metric-card:hover { background: var(--bg3); }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+
+    .metric-card:hover::before { transform: scaleX(1); }
+
+    .metric-icon {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric-value span {
+      font-size: 28px;
+      color: var(--accent);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ── BAR CHART ── */
+    .dashboard-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .dash-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .dash-card-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dash-card-title span {
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .bar-chart { display: flex; flex-direction: column; gap: 16px; }
+
+    .bar-row {
+      display: grid;
+      align-items: center;
+      gap: 14px;
+      grid-template-columns: 130px 1fr 40px;
+    }
+
+    .bar-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+    .bar-track {
+      height: 7px;
+      background: var(--bg3);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--accent2), var(--teal));
+      transform-origin: left;
+      animation: growBar 1.2s cubic-bezier(0.4,0,0.2,1) both;
+    }
+
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .bar-pct { font-size: 12px; font-weight: 700; color: var(--teal); text-align: right; }
+
+    /* donut / ring chart */
+    .ring-chart-wrap {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .ring-svg { flex-shrink: 0; }
+
+    .ring-legend { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+    .ring-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .ring-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ring-item-val {
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { padding: 100px 0; }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .exp-timeline {
+      position: sticky;
+      top: 100px;
+    }
+
+    .exp-year {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--border);
+      letter-spacing: -4px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .exp-year-label {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .exp-entry {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 24px;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .exp-entry:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateX(4px);
+    }
+
+    .exp-entry-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 20px;
+    }
+
+    .exp-company {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .exp-period {
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      background: var(--bg3);
+      padding: 6px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+    }
+
+    .exp-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .exp-points li {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .exp-points li::before {
+      content: '—';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── SKILLS ── */
+    #skills { padding: 100px 0; background: var(--bg2); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skill-category {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: border-color 0.3s;
+    }
+
+    .skill-category:hover { border-color: rgba(201,168,76,0.25); }
+
+    .skill-cat-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .skill-cat-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      border-color: rgba(201,168,76,0.3);
+      color: var(--accent);
+    }
+
+    /* ── PROJECTS HIGHLIGHT ── */
+    #projects { padding: 100px 0; }
+
+    .projects-marquee {
+      overflow: hidden;
+      padding: 20px 0;
+      margin-bottom: 60px;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .marquee-item span {
+      color: var(--accent);
+      margin-right: 8px;
+      font-size: 11px;
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .achievement-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: all 0.3s;
+    }
+
+    .achievement-card:hover {
+      border-color: rgba(201,168,76,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    .ach-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .ach-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .ach-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── TOOLS ── */
+    #tools { padding: 80px 0; background: var(--bg2); border-top: 1px solid var(--border); }
+
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .tool-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .tool-pill:hover {
+      border-color: rgba(201,168,76,0.3);
+      color: var(--text);
+    }
+
+    .tool-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* ── CONTACT / FOOTER ── */
+    #contact {
+      padding: 100px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      bottom: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 800;
+      letter-spacing: -3px;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .contact-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .contact-sub {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 480px;
+      margin: 0 auto 48px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 12px 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      color: var(--text);
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    .footer-bar {
+      border-top: 1px solid var(--border);
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; gap: 48px; }
+      .hero::after { display: none; }
+      .hero-visual { display: none; }
+      .section-inner { padding: 0 24px; }
+      .metrics-grid { grid-template-columns: 1fr 1fr; }
+      .dashboard-row { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .exp-timeline { display: none; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .achievement-grid { grid-template-columns: 1fr; }
+      #contact { padding: 80px 24px; }
+      .footer-bar { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 560px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MN<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#metrics">Dashboard</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#contact" class="nav-cta">Hubungi Saya</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Tersedia untuk Peluang Baru</div>
+    <h1 class="hero-title">
+      Muhammad<br/><em>Nazar</em>
+    </h1>
+    <p class="hero-desc">
+      Project Officer Manager dengan <strong>10+ tahun</strong> pengalaman mengorkestrasi event skala nasional — dari perencanaan strategis hingga eksekusi sempurna di 22 kota.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Hubungi Saya
+      </a>
+      <a href="#metrics" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Lihat Dashboard
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div style="position:relative;padding:20px;">
+      <div class="float-tag float-tag-1">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        100% On-Time Delivery
+      </div>
+      <div class="hero-card-main">
+        <div class="profile-ring">MN</div>
+        <div class="hero-card-name">Muhammad Nazar</div>
+        <div class="hero-card-role">Project Officer Manager</div>
+        <div class="hero-card-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-val">10<span>+</span></div>
+            <div class="hero-stat-label">Tahun Pengalaman</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">30<span>+</span></div>
+            <div class="hero-stat-label">Proyek Selesai</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">22</div>
+            <div class="hero-stat-label">Kota Koordinasi</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">2M<span>+</span></div>
+            <div class="hero-stat-label">Nilai Kontrak (Rp)</div>
+          </div>
+        </div>
+      </div>
+      <div class="float-tag float-tag-2">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        120 Personel Lapangan
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD / METRICS -->
+<section id="metrics">
+  <div class="section-inner" style="padding-top:100px;padding-bottom:100px;">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Performance Dashboard</div>
+        <h2 class="section-title">Rekam Jejak<br/>& Pencapaian</h2>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="metrics-grid reveal">
+      <div class="metric-card">
+        <div class="metric-icon">🎯</div>
+        <div class="metric-value">100<span>%</span></div>
+        <div class="metric-label">On-Time Delivery Rate</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">📁</div>
+        <div class="metric-value">30<span>+</span></div>
+        <div class="metric-label">Proyek Skala Besar</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">📉</div>
+        <div class="metric-value">60<span>%</span></div>
+        <div class="metric-label">Reduksi Risiko Layanan</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">👥</div>
+        <div class="metric-value">120</div>
+        <div class="metric-label">Personel Lapangan Dikelola</div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="dashboard-row reveal">
+      <!-- BAR CHART - Skill Proficiency -->
+      <div class="dash-card">
+        <div class="dash-card-title">
+          Kompetensi Inti
+          <span>Assessment</span>
+        </div>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <div class="bar-label">Project Planning</div>
+            <div class="bar-track"><div class="bar-fill" style="width:97%;animation-delay:0.1s"></div></div>
+            <div class="bar-pct">97%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Team Leadership</div>
+            <div class="bar-track"><div class="bar-fill" style="width:95%;animation-delay:0.2s"></div></div>
+            <div class="bar-pct">95%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Risk Management</div>
+            <div class="bar-track"><div class="bar-fill" style="width:92%;animation-delay:0.3s"></div></div>
+            <div class="bar-pct">92%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Operasional</div>
+            <div class="bar-track"><div class="bar-fill" style="width:95%;animation-delay:0.4s"></div></div>
+            <div class="bar-pct">95%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Stakeholder Mgmt</div>
+            <div class="bar-track"><div class="bar-fill" style="width:90%;animation-delay:0.5s"></div></div>
+            <div class="bar-pct">90%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Budget Control</div>
+            <div class="bar-track"><div class="bar-fill" style="width:88%;animation-delay:0.6s"></div></div>
+            <div class="bar-pct">88%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RING CHART - Project Distribution -->
+      <div class="dash-card">
+        <div class="dash-card-title">
+          Distribusi Proyek
+          <span>30+ Total</span>
+        </div>
+        <div class="ring-chart-wrap">
+          <svg class="ring-svg" width="160" height="160" viewBox="0 0 160 160">
+            <!-- background ring -->
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#1a1d27" stroke-width="22"/>
+            <!-- FMCG: 60% → 226.2 of 376.99 -->
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#2dd4bf" stroke-width="22"
+              stroke-dasharray="226.2 376.99" stroke-dashoffset="94.25" stroke-linecap="round"
+              style="transform-origin:center;animation:spinIn 1.2s ease both"/>
+            <!-- Marketing Event: 27% → 101.79 -->
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#c9a84c" stroke-width="22"
+              stroke-dasharray="101.79 376.99" stroke-dashoffset="-132.0" stroke-linecap="round"
+              style="transform-origin:center;animation:spinIn 1.4s 0.1s ease both"/>
+            <!-- Other: 13% → 49 -->
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#1e4d6b" stroke-width="22"
+              stroke-dasharray="49 376.99" stroke-dashoffset="-233.79" stroke-linecap="round"
+              style="transform-origin:center;animation:spinIn 1.4s 0.2s ease both"/>
+            <!-- center text -->
+            <text x="80" y="74" text-anchor="middle" font-family="Syne,sans-serif" font-size="26" font-weight="800" fill="#e8e9ed">30+</text>
+            <text x="80" y="92" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#7a7f94">Proyek</text>
+          </svg>
+          <div class="ring-legend">
+            <div class="ring-item">
+              <div class="ring-dot" style="background:#2dd4bf"></div>
+              FMCG Instore
+              <div class="ring-item-val">~60%</div>
+            </div>
+            <div class="ring-item">
+              <div class="ring-dot" style="background:#c9a84c"></div>
+              Marketing Event
+              <div class="ring-item-val">~27%</div>
+            </div>
+            <div class="ring-item">
+              <div class="ring-dot" style="background:#1e4d6b"></div>
+              National Campaign
+              <div class="ring-item-val">~13%</div>
+            </div>
+            <div class="ring-item" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+              <div class="ring-dot" style="background:var(--accent)"></div>
+              Nilai Tertinggi
+              <div class="ring-item-val" style="color:var(--accent)">Rp 2M+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Track Record</div>
+        <h2 class="section-title">Perjalanan<br/>Karir</h2>
+      </div>
+    </div>
+
+    <div class="exp-grid">
+      <div class="exp-timeline">
+        <div class="exp-year">12+</div>
+        <div class="exp-year-label">Tahun Pengalaman<br/>Profesional</div>
+      </div>
+
+      <div>
+        <!-- Entry 1 -->
+        <div class="exp-entry reveal">
+          <div class="exp-entry-header">
+            <div>
+              <div class="exp-company">PT Pilar Kreasi Seni</div>
+              <div class="exp-role">Project Officer Manager</div>
+            </div>
+            <div class="exp-period">Apr 2013 – Nov 2025</div>
+          </div>
+          <ul class="exp-points">
+            <li>Memimpin perencanaan dan eksekusi 30+ proyek skala menengah-besar dengan tingkat on-time delivery 100%.</li>
+            <li>Menjadi SPOC & PIC untuk proyek strategis bernilai kontrak di atas Rp 2 Miliar.</li>
+            <li>Mengoordinasikan event serentak di 22 kota dengan 120 personel lapangan.</li>
+            <li>Menyusun SOP baru yang mereduksi risiko kegagalan layanan sebesar 60%.</li>
+            <li>Memimpin & mempertahankan tim inti 8 orang dengan turnover sangat rendah.</li>
+          </ul>
+        </div>
+
+        <!-- Entry 2 -->
+        <div class="exp-entry reveal">
+          <div class="exp-entry-header">
+            <div>
+              <div class="exp-company">Aeroline Flight School</div>
+              <div class="exp-role">Mgr. Operasional & Akademik</div>
+            </div>
+            <div class="exp-period">Agu – Nov 2012</div>
+          </div>
+          <ul class="exp-points">
+            <li>Memastikan seluruh aktivitas akademik & operasional sesuai standar Aviation Safety.</li>
+            <li>Menyusun silabus Ground School dan Flight Training untuk meningkatkan standar kelulusan.</li>
+          </ul>
+        </div>
+
+        <!-- Entry 3 -->
+        <div class="exp-entry reveal">
+          <div class="exp-entry-header">
+            <div>
+              <div class="exp-company">Bank BTN, Tbk</div>
+              <div class="exp-role">Front & Back Office</div>
+            </div>
+            <div class="exp-period">Mei – Agu 2012</div>
+          </div>
+          <ul class="exp-points">
+            <li>Memberikan pelayanan prima nasabah dan mendukung cross-selling produk perbankan.</li>
+            <li>Verifikasi dan pengarsipan dokumen kredit sesuai prosedur bank.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Keahlian</div>
+        <h2 class="section-title">Area<br/>Kompetensi</h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">🗂️</div>
+        <div class="skill-cat-name">Manajemen Proyek</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Perencanaan Strategis</div>
+          <div class="skill-tag">Project Plan</div>
+          <div class="skill-tag">Timeline Management</div>
+          <div class="skill-tag">Budget Control</div>
+          <div class="skill-tag">Monitoring & Evaluasi</div>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">🧭</div>
+        <div class="skill-cat-name">Leadership</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Kepemimpinan Tim</div>
+          <div class="skill-tag">Management Coaching</div>
+          <div class="skill-tag">Pengambilan Keputusan</div>
+          <div class="skill-tag">Manajemen Konflik</div>
+          <div class="skill-tag">Pelatihan SDM</div>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">⚙️</div>
+        <div class="skill-cat-name">Operasional</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Pengembangan SOP</div>
+          <div class="skill-tag">Supply Chain</div>
+          <div class="skill-tag">Vendor Management</div>
+          <div class="skill-tag">Optimasi Alur Kerja</div>
+          <div class="skill-tag">Negosiasi</div>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">🤝</div>
+        <div class="skill-cat-name">Soft Skills</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Stakeholder Management</div>
+          <div class="skill-tag">Komunikasi</div>
+          <div class="skill-tag">Problem Solving</div>
+          <div class="skill-tag">Detail Oriented</div>
+          <div class="skill-tag">Presentasi</div>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">📊</div>
+        <div class="skill-cat-name">Teknis & Analitis</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Analisis Data</div>
+          <div class="skill-tag">Pelaporan Teknis</div>
+          <div class="skill-tag">Risk Identification</div>
+          <div class="skill-tag">Strategic Decision</div>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">🎓</div>
+        <div class="skill-cat-name">Latar Belakang</div>
+        <div class="skill-tags">
+          <div class="skill-tag">S1 Ekonomi Manajemen</div>
+          <div class="skill-tag">Universitas Syiah Kuala</div>
+          <div class="skill-tag">Aviation Operations</div>
+          <div class="skill-tag">Perbankan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS HIGHLIGHT -->
+<section id="projects">
+  <div class="section-inner" style="padding-top:100px;">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Portfolio</div>
+        <h2 class="section-title">Klien &<br/>Pencapaian</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE - Brands -->
+  <div class="projects-marquee reveal">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>◆</span>Kalbe Blackmores Nutrition</div>
+      <div class="marquee-item"><span>◆</span>Mayora Instore</div>
+      <div class="marquee-item"><span>◆</span>Indomilk PRJ</div>
+      <div class="marquee-item"><span>◆</span>Fonterra Anlene</div>
+      <div class="marquee-item"><span>◆</span>Dua Kelinci STS</div>
+      <div class="marquee-item"><span>◆</span>Softex Instore</div>
+      <div class="marquee-item"><span>◆</span>Sukanda Instore</div>
+      <div class="marquee-item"><span>◆</span>Mayora Energen</div>
+      <div class="marquee-item"><span>◆</span>Sweety Instore</div>
+      <div class="marquee-item"><span>◆</span>Fonterra Anmum</div>
+      <!-- duplicate for seamless loop -->
+      <div class="marquee-item"><span>◆</span>Kalbe Blackmores Nutrition</div>
+      <div class="marquee-item"><span>◆</span>Mayora Instore</div>
+      <div class="marquee-item"><span>◆</span>Indomilk PRJ</div>
+      <div class="marquee-item"><span>◆</span>Fonterra Anlene</div>
+      <div class="marquee-item"><span>◆</span>Dua Kelinci STS</div>
+      <div class="marquee-item"><span>◆</span>Softex Instore</div>
+      <div class="marquee-item"><span>◆</span>Sukanda Instore</div>
+      <div class="marquee-item"><span>◆</span>Mayora Energen</div>
+      <div class="marquee-item"><span>◆</span>Sweety Instore</div>
+      <div class="marquee-item"><span>◆</span>Fonterra Anmum</div>
+    </div>
+  </div>
+
+  <div class="section-inner" style="padding-bottom:100px;">
+    <div class="achievement-grid">
+      <div class="achievement-card reveal">
+        <div class="ach-icon">🏆</div>
+        <div>
+          <div class="ach-title">100% On-Time Delivery</div>
+          <div class="ach-desc">Mempertahankan rekam jejak penyelesaian proyek tepat waktu di 30+ proyek skala menengah hingga besar secara konsisten.</div>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">📋</div>
+        <div>
+          <div class="ach-title">SOP Implementation</div>
+          <div class="ach-desc">Menyusun SOP baru untuk pelaksanaan project yang meminimalisir risiko kegagalan layanan secara signifikan sebesar 60%.</div>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">🗺️</div>
+        <div>
+          <div class="ach-title">Multi-City Execution</div>
+          <div class="ach-desc">Berhasil mengoordinasikan eksekusi event serentak di 22 kota berbeda dengan total 120 personel lapangan.</div>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">💰</div>
+        <div>
+          <div class="ach-title">High-Value Project</div>
+          <div class="ach-desc">Sukses mengeksekusi proyek bernilai kontrak di atas Rp 2 Miliar dengan tingkat keberhasilan implementasi 100%.</div>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">🛡️</div>
+        <div>
+          <div class="ach-title">Risk Management</div>
+          <div class="ach-desc">Mengidentifikasi dan memitigasi potensi risiko operasional pada proyek strategis nasional tanpa service failure.</div>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">🌱</div>
+        <div>
+          <div class="ach-title">Tim Retention Tinggi</div>
+          <div class="ach-desc">Memimpin tim inti 8 orang dengan tingkat turnover sangat rendah melalui pendekatan coaching dan kepemimpinan yang konsisten.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-inner">
+    <div class="section-header reveal" style="margin-bottom:40px;">
+      <div>
+        <div class="section-eyebrow">Tech Stack</div>
+        <h2 class="section-title" style="font-size:32px;">Work Tools</h2>
+      </div>
+    </div>
+    <div class="tools-row reveal">
+      <div class="tool-pill"><div class="tool-pill-dot"></div>Microsoft Word</div>
+      <div class="tool-pill"><div class="tool-pill-dot"></div>Microsoft Excel</div>
+      <div class="tool-pill"><div class="tool-pill-dot"></div>Microsoft PowerPoint</div>
+      <div class="tool-pill"><div class="tool-pill-dot"></div>Google Sheets</div>
+      <div class="tool-pill"><div class="tool-pill-dot"></div>Google Docs</div>
+      <div class="tool-pill"><div class="tool-pill-dot"></div>Google Slides</div>
+      <div class="tool-pill"><div class="tool-pill-dot"></div>Google Forms</div>
+      <div class="tool-pill"><div class="tool-pill-dot"></div>Canva</div>
+      <div class="tool-pill"><div class="tool-pill-dot"></div>Adobe Photoshop</div>
+      <div class="tool-pill"><div class="tool-pill-dot"></div>CapCut</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-title reveal">
+    Mari<br/><em>Berkolaborasi</em>
+  </div>
+  <p class="contact-sub reveal">Terbuka untuk project freelance, kontrak, dan peran penuh waktu. Let's build something great together.</p>
+  <div class="contact-links reveal">
+    <a href="tel:+6281535254675" class="contact-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.72a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +62 815-3525-4675
+    </a>
+    <a href="mailto:muhammadnazarnuraz@gmail.com" class="contact-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      muhammadnazarnuraz@gmail.com
+    </a>
+    <a href="#" class="contact-link" style="color:var(--text-dim);cursor:default;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Jatiasih, Bekasi
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-bar">
+  <div>© 2025 Muhammad Nazar Munaz. All rights reserved.</div>
+  <div>Project Officer Manager · Bekasi, Indonesia</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation for metric values
+  function animateCount(el, target, suffix='') {
+    let start = 0;
+    const duration = 1200;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const metricsSection = document.getElementById('metrics');
+  let counted = false;
+  const metricsObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      setTimeout(() => {
+        const vals = document.querySelectorAll('.metric-value');
+        // 100%, 30+, 60%, 120
+        const targets = [100, 30, 60, 120];
+        const suffixes = ['%', '+', '%', ''];
+        vals.forEach((el, i) => {
+          const span = el.querySelector('span');
+          const spanText = span ? span.textContent : '';
+          el.innerHTML = '';
+          const textNode = document.createTextNode('0');
+          el.appendChild(textNode);
+          if (span) el.appendChild(span);
+          let start = null;
+          const duration = 1200 + i * 150;
+          const target = targets[i];
+          const animate = (ts) => {
+            if (!start) start = ts;
+            const p = Math.min((ts - start) / duration, 1);
+            const e = 1 - Math.pow(1 - p, 3);
+            textNode.textContent = Math.floor(e * target);
+            if (p < 1) requestAnimationFrame(animate);
+          };
+          requestAnimationFrame(animate);
+        });
+      }, 300);
+    }
+  }, { threshold: 0.3 });
+  if (metricsSection) metricsObs.observe(metricsSection);
+</script>
+
+</body>
+</html>
